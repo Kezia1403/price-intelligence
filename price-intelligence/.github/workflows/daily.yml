@@ -1,0 +1,30 @@
+name: daily price check
+on:
+  schedule:
+    - cron: "30 3 * * *"   # 09:00 IST
+  workflow_dispatch:
+  push:
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q
+      - if: github.event_name != 'push'
+        run: python run.py
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      - if: always() && github.event_name != 'push'
+        run: |
+          [ -f prices.db ] || exit 0
+          git config user.name "price-bot"
+          git config user.email "price-bot@users.noreply.github.com"
+          git add -f prices.db
+          git diff --cached --quiet || (git commit -m "Update price history" && git push)
