@@ -16,12 +16,11 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt
       - run: python -m pytest -q
-      - if: github.event_name != 'push'
-        run: python run.py
+      - run: python run.py
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-      - if: always() && github.event_name != 'push'
+      - if: always()
         run: |
           [ -f prices.db ] || exit 0
           git config user.name "price-bot"
