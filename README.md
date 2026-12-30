@@ -5,11 +5,13 @@ Tracks product prices and keeps a daily history, with tests that fail when a pag
 ## Run in Colab
 Upload the zip, then run these cells:
 
-    !unzip -o price-intelligence.zip
-    %cd price-intelligence
-    !pip install -q -r requirements.txt
-    !python -m pytest -q
-    !python tracker.py "PASTE_A_BOOK_PAGE_URL_FROM_books.toscrape.com"
+    
+!unzip -o price-intelligence.zip
+%cd price-intelligence
+!pip install -q -r requirements.txt
+!python -m pytest -q
+!python tracker.py "PASTE_A_BOOK_PAGE_URL_FROM_books.toscrape.com"
+  
 
 ## Limits
 - Parser supports books.toscrape.com (a practice site) only.
