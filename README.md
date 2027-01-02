@@ -1,29 +1,65 @@
-# Price Intelligence
+<div align="center">
 
-Tracks product prices and keeps a daily history, with tests that fail when a page layout changes.
+# 📈 Price Intelligence
 
-## Run in Colab
-Upload the zip, then run these cells:
+### Watching prices daily, alerting when it matters.
 
-    
-!unzip -o price-intelligence.zip
-%cd price-intelligence
-!pip install -q -r requirements.txt
-!python -m pytest -q
-!python tracker.py "PASTE_A_BOOK_PAGE_URL_FROM_books.toscrape.com"
-  
+![Python](https://img.shields.io/badge/PYTHON-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLITE-HISTORY-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
+![Telegram](https://img.shields.io/badge/TELEGRAM-ALERTS-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)
+![pytest](https://img.shields.io/badge/PYTEST-29%20TESTS-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white)
 
-## Limits
-- Parser supports books.toscrape.com (a practice site) only.
-- The included fixture is a small hand-made page. Add saved real pages to tests/fixtures/.
-- Colab history is temporary. The scheduled GitHub job commits prices.db to the repo, so it is public in a public repo.
+[![daily price check](https://github.com/Kezia1403/price-intelligence/actions/workflows/daily.yml/badge.svg)](https://github.com/Kezia1403/price-intelligence/actions/workflows/daily.yml)
 
-## Alerts and schedule
-1. Add rows to watchlist.csv: `url,target,drop_percent` (target may be empty).
-2. `python run.py` prints alerts as a dry run until Telegram is set up.
-3. Create a bot with @BotFather, send it a message, and read your chat id from
-   https://api.telegram.org/bot<TOKEN>/getUpdates
-4. Add TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID under GitHub Settings, Secrets and variables, Actions.
+**Profiles:** [GitHub](https://github.com/Kezia1403) · **Portfolio:** [kezia-portfolio-neon.vercel.app](https://kezia-portfolio-neon.vercel.app)
 
-## Forecast
-`python forecast.py data.csv` with a public historical price dataset (columns: date,price).
+---
+
+<img src="assets/alert.png" alt="Telegram price alert" width="600">
+
+</div>
+
+## ✨ Features
+
+- Scrapes title and price, with timeouts and retries with backoff
+- Stores one price per product per day in SQLite
+- Alerts on a target price, a percentage drop or an all-time low
+- Runs daily on GitHub Actions
+- 29 tests, including 20 saved real pages
+
+## ⚙️ How it works
+
+```mermaid
+flowchart LR
+    A[watchlist.csv] --> B[Fetch] --> C[Parse] --> D{Alert rules} --> E[Telegram]
+    D --> F[(SQLite)]
+```
+
+## 🚀 Getting started
+
+```bash
+git clone https://github.com/Kezia1403/price-intelligence.git
+cd price-intelligence
+pip install -r requirements.txt
+python -m pytest -q
+python run.py
+```
+
+Set `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` to receive alerts. Without them, alerts are printed.
+
+## 📊 Forecast results
+
+FRED series APU0000708111 (average US egg price), monthly, Jan 1980 to Nov 2026, 562 rows. One-step-ahead forecasts on the last 20%.
+
+| Model | MAE (USD) |
+|---|---|
+| Naive (last month's price) | **0.189** |
+| ARIMA(1,1,1) | 0.194 |
+
+ARIMA was 2.9% worse than the naive baseline, so it adds no value on this series.
+
+## ⚠️ Limits
+
+- The scraper supports only books.toscrape.com, a practice site.
+- The forecast uses a separate public dataset, not the scraped prices.
+- Price history is committed to the repo, so it is public if the repo is.
