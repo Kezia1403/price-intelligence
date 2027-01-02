@@ -15,7 +15,13 @@
 
 ---
 
-<img src="assets/alert.png" alt="Telegram price alert" width="600">
+**📲 Sample Telegram alert**
+
+```text
+A Light in the Attic
+Target reached: 51.77 (target 1000.0) GBP
+https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html
+```
 
 </div>
 
